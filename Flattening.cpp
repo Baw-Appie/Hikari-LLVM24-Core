@@ -51,7 +51,7 @@ void Flattening::flatten(Function *f) {
   std::unordered_map<uint32_t, uint32_t> scrambling_key;
   // END OF SCRAMBLER
 
-  PassBuilder PB;
+  PassBuilder PB(f->getContext());
   FunctionAnalysisManager FAM;
   FunctionPassManager FPM;
   PB.registerFunctionAnalyses(FAM);

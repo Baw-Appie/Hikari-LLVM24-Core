@@ -49,7 +49,7 @@ struct IndirectBranch : public FunctionPass {
   }
   StringRef getPassName() const override { return "IndirectBranch"; }
   bool initialize(Module &M) {
-    PassBuilder PB;
+    PassBuilder PB(M.getContext());
     FunctionAnalysisManager FAM;
     FunctionPassManager FPM;
     PB.registerFunctionAnalyses(FAM);

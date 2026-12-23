@@ -319,8 +319,8 @@ struct BogusControlFlow : public FunctionPass {
     // part, because they actually are updated in the second part according to
     // them.
     BasicBlock::iterator i1 = basicBlock->begin();
-    if (basicBlock->getFirstNonPHIOrDbgOrLifetime() != basicBlock->end())
-      i1 = (BasicBlock::iterator)basicBlock->getFirstNonPHIOrDbgOrLifetime();
+    if (basicBlock->getFirstNonPHIOrLifetime() != basicBlock->end())
+      i1 = (BasicBlock::iterator)basicBlock->getFirstNonPHIOrLifetime();
 
     // https://github.com/eshard/obfuscator-llvm/commit/85c8719c86bcb4784f5a436e28f3496e91cd6292
     /* TODO: find a real fix or try with the probe-stack inline-asm when its
@@ -678,7 +678,7 @@ struct BogusControlFlow : public FunctionPass {
         CallInst::Create(IA, {}, "", alteredBB);
       else
         CallInst::Create(IA, {}, "",
-                         alteredBB->getFirstNonPHIOrDbgOrLifetime());
+                         alteredBB->getFirstNonPHIOrLifetime());
       turnOffOptimization(basicBlock->getParent());
     }
     return alteredBB;
@@ -740,7 +740,7 @@ struct BogusControlFlow : public FunctionPass {
         writeAnnotationMetadata(opFunction, "bcfopfunc");
         IRBOp = new IRBuilder<>(opEntryBlock);
       }
-      Instruction *tmp = &*(i->getParent()->getFirstNonPHIOrDbgOrLifetime());
+      Instruction *tmp = &*(i->getParent()->getFirstNonPHIOrLifetime());
       IRBuilder<> *IRBReal = new IRBuilder<>(tmp);
       IRBuilder<> IRBEmu(emuEntryBlock);
       // First,Construct a real RHS that will be used in the actual condition

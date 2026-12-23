@@ -498,7 +498,7 @@ struct StringEncryption : public ModulePass {
                C
      */
     BasicBlock *A = &(Func->getEntryBlock());
-    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrDbgOrLifetime());
+    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrLifetime());
     C->setName("PrecedingBlock");
     BasicBlock *B =
         BasicBlock::Create(Func->getContext(), "StringDecryptionBB", Func, C);
@@ -509,7 +509,7 @@ struct StringEncryption : public ModulePass {
     // Insert DecryptionCode
     HandleDecryptionBlock(B, C, GV2Keys);
     IRBuilder<> IRB(A);
-    IRB.SetInsertPoint(A->getFirstNonPHIOrDbgOrLifetime());
+    IRB.SetInsertPoint(A->getFirstNonPHIOrLifetime());
     // Add atomic load checking status in A
     LoadInst *LI = IRB.CreateLoad(StatusGV->getValueType(), StatusGV,
                                   "LoadEncryptionStatus");
@@ -524,7 +524,7 @@ struct StringEncryption : public ModulePass {
     // No matter control flow is coming from A or B, the GVs must be decrypted
     StoreInst *SI =
         new StoreInst(ConstantInt::get(Type::getInt32Ty(Func->getContext()), 1),
-                      StatusGV, C->getFirstNonPHIOrDbgOrLifetime());
+                      StatusGV, C->getFirstNonPHIOrLifetime());
     SI->setAlignment(Align(4));
     SI->setAtomic(AtomicOrdering::Release); // Release the lock acquired in LI
   } // End of HandleFunction

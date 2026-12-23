@@ -255,7 +255,7 @@ struct AntiHook : public ModulePass {
 
   void HandleInlineHookAArch64(Function *F) {
     BasicBlock *A = &(F->getEntryBlock());
-    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrDbgOrLifetime());
+    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrLifetime());
     BasicBlock *B =
         BasicBlock::Create(F->getContext(), "HookDetectedHandler", F);
     BasicBlock *Detect = BasicBlock::Create(F->getContext(), "", F);
@@ -315,7 +315,7 @@ struct AntiHook : public ModulePass {
     Module *M = ObjcMethodImp->getParent();
 
     BasicBlock *A = &(ObjcMethodImp->getEntryBlock());
-    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrDbgOrLifetime());
+    BasicBlock *C = A->splitBasicBlock(A->getFirstNonPHIOrLifetime());
     BasicBlock *B = BasicBlock::Create(A->getContext(), "HookDetectedHandler",
                                        ObjcMethodImp, C);
     // Delete A's terminator
